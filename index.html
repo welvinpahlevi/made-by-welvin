@@ -104,6 +104,77 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .plan .sp{flex:1;min-height:18px}
 .badge{position:absolute;top:-12px;right:18px;background:var(--gold);color:#120e05;font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px}
 .grp{color:var(--mut);font-size:14px;margin:0 0 10px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.tier{position:relative;border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;gap:6px}
+.tier.best{border-color:var(--gold);background:linear-gradient(160deg,rgba(216,180,106,.16),rgba(255,255,255,.03))}
+.tier .for{color:var(--soft);font-size:15px;margin:4px 0 0;min-height:3em}
+.tier .amt{font:800 clamp(40px,4.4vw,56px)/1 Archivo,sans-serif;font-stretch:110%;margin:16px 0 2px}
+.tier .amt small{font:500 15px Inter,sans-serif;color:var(--mut);margin-left:6px}
+.tier .amt i{font:500 15px Inter,sans-serif;font-style:normal;color:var(--mut);margin-right:8px}
+.tier ul{list-style:none;margin:18px 0 24px;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:15px;color:var(--soft)}
+.tier li{display:flex;gap:10px}
+.tier li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:9px}
+.tier .btn{margin-top:auto}
+.pkg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;border-radius:22px;padding:clamp(24px,4vw,40px);margin-top:16px}
+.pk-sub{color:var(--mut);margin:8px 0 24px;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rim);background:rgba(255,255,255,.04);color:var(--soft);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button small{color:var(--gold);margin-left:6px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#120e05;border-color:var(--gold)}
+.seg button[aria-pressed=true] small{color:#120e05}
+.pk-res{display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line);padding-left:clamp(20px,3vw,40px)}
+.pk-res .amt{font:800 clamp(44px,5vw,64px)/1 Archivo,sans-serif;font-stretch:110%;font-variant-numeric:tabular-nums}
+.pk-res .amt small{font:500 15px Inter,sans-serif;color:var(--mut);margin-left:6px}
+.pk-from{color:var(--mut);font-size:14px;min-height:1.2em}
+.pk-res .per{color:var(--soft)}
+.pk-res .save{color:var(--gold);font-weight:600;font-size:14px;margin-bottom:14px}
+.launch{display:inline-block;background:rgba(216,180,106,.14);color:var(--gold);border:1px solid rgba(216,180,106,.4);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:14px}
+.grp-h{font-size:20px;margin:0 0 18px}
+.mp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.mpk{position:relative;border-radius:24px;padding:30px 26px;display:flex;flex-direction:column;gap:6px}
+.mpk.best{border:1.5px solid var(--gold);background:linear-gradient(160deg,rgba(216,180,106,.22),rgba(255,255,255,.03) 70%);padding:38px 30px}
+.mpk .rhythm{color:var(--gold);font-size:14px;font-weight:600}
+.mpk h3{font-size:24px}
+.mpk .what{color:var(--soft);font-size:15px;margin:2px 0 0}
+.mpk .amt{font:800 clamp(44px,5vw,64px)/1 Archivo,sans-serif;font-stretch:110%;margin:18px 0 2px;font-variant-numeric:tabular-nums}
+.mpk .amt small{font:500 15px Inter,sans-serif;color:var(--mut);margin-left:6px}
+.mpk .amt.talk{font-size:clamp(34px,3.6vw,44px)}
+.mpk .was{color:var(--mut);font-size:14px}
+.mpk .was s{margin-right:8px}
+.mpk .save{color:var(--gold);font-weight:600;font-size:15px}
+.mpk ul{list-style:none;margin:18px 0 24px;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:15px;color:var(--soft)}
+.mpk li{display:flex;gap:10px}
+.mpk li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:9px}
+.mpk .btn{margin-top:auto}
+.tier .sub{color:var(--gold);font-size:14px;font-weight:600;margin:2px 0 0}
+.tiers .tier{padding:24px 22px}
+.tiers .tier .amt{font-size:clamp(32px,3.2vw,40px);margin:14px 0 0}
+#tiers{display:block;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 240px;gap:clamp(20px,3vw,40px);align-items:center;padding:26px 8px;border-bottom:1px solid var(--line)}
+.srow.best{background:linear-gradient(90deg,rgba(216,180,106,.09),transparent 75%);box-shadow:inset 2px 0 0 var(--gold);padding-left:22px}
+.srow h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stag{font:600 12px Inter,sans-serif;color:#120e05;background:var(--gold);padding:3px 10px;border-radius:999px}
+.srow .sub{color:var(--gold);font-size:14px;font-weight:600;margin:6px 0 0}
+.srow .for{color:var(--mut);font-size:15px;margin:6px 0 0}
+.srow ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--soft)}
+.srow li{display:flex;gap:10px}
+.srow li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:9px}
+.sp{display:grid;justify-items:end;gap:12px;text-align:right}
+.sp .amt{font:800 clamp(30px,3vw,38px)/1 Archivo,sans-serif;font-stretch:110%;white-space:nowrap}
+.sp .amt i{font:500 14px Inter,sans-serif;font-style:normal;color:var(--mut);margin-right:6px}
+.sp .amt small{font:500 14px Inter,sans-serif;color:var(--mut);margin-left:6px}
+@media(max-width:800px){.srow{grid-template-columns:1fr;gap:14px}.sp{justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:space-between}}
+.how{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s;position:relative}
+.how li{counter-increment:s;position:relative;padding:3px 0 0 40px;min-height:28px;color:var(--soft);font-size:15px}
+.how li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:13px;font-weight:600}
+.how b{color:var(--ink);font-weight:600}
+.contact .chat{grid-column:1/-1;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact .chat p{margin:6px 0 0;max-width:36em}
+@media(max-width:1000px){.mp{grid-template-columns:1fr}.mpk.best{order:-1}}
+.incl{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.incl li{border-top:1px solid var(--line);padding-top:14px;color:var(--soft);font-size:15px}
+@media(max-width:1000px){.tiers{grid-template-columns:1fr}.tier .for{min-height:0}.incl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.pkg{grid-template-columns:1fr}.pk-res{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}.incl{grid-template-columns:1fr}}
 .fine{color:var(--mut);font-size:14px;margin:22px 0 0;max-width:60em}
 .extra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center;border-radius:28px;padding:clamp(28px,5vw,56px)}
 .extra ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -213,9 +284,13 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section class="band glow" id="pricing"><div class="wrap">
-  <div class="sec-head"><div><h2>Pricing and packages</h2><p>Flexible options for your content needs.</p></div></div>
-  <div class="price" id="price"></div>
-  <p class="fine">All packages are based on a maximum final video duration of 60 seconds per credit. Longer videos require additional credits.</p>
+  <div class="sec-head"><div><span class="launch">Launch prices</span><h2>Pricing</h2><p>Post consistently with a monthly package, the best value per video. Single videos are always available too.</p></div></div>
+  <h3 class="grp-h">Monthly packages</h3>
+  <div class="mp" id="mp"></div>
+  <h3 class="grp-h" style="margin-top:56px">Or order a single video</h3>
+  <div class="tiers" id="tiers"></div>
+  <ul class="incl"><li>2 revision rounds per video</li><li>Delivery in 3–5 working days (Faceless 3D: 7–10)</li><li>9:16 export in 1080p, ready to post</li><li>Captions, sound design and SFX included</li></ul>
+  <p class="fine">Every video covers up to 60 seconds of final video. Longer than 60 seconds: +40% per extra 30 seconds. Rush delivery within 48 hours: +30%, when the schedule allows.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -229,7 +304,7 @@ footer a:hover{color:var(--ink)}
 <section class="band"><div class="wrap">
   <div class="sec-head"><div><h2>Before we start</h2><p>Full project scope, timelines and terms are discussed and agreed upon before the project begins.</p></div></div>
   <div class="notes">
-    <div><h3>Video duration</h3><p>1 credit covers up to 60 seconds of final video.</p></div>
+    <div><h3>Video duration</h3><p>Each video price covers up to 60 seconds of final video. Longer edits add 40% per extra 30 seconds.</p></div>
     <div><h3>Payment</h3><p>Single orders require full upfront payment. Monthly packages require a 50% deposit and the 50% balance before final delivery.</p></div>
     <div><h3>Package validity</h3><p>Monthly packages are valid for 30 days from the initial payment date.</p></div>
     <div><h3>Custom services</h3><p>Additional creative and marketing services are quoted separately.</p></div>
@@ -241,11 +316,7 @@ footer a:hover{color:var(--ink)}
     <div>
       <h2>Let's make great things happen <span>together.</span></h2>
       <p class="lead">Have a project in mind? Tell me a little about what you need, and let's find the right solution for your content.</p>
-      <div class="chat">
-        <h3>Not sure where to start?</h3>
-        <p>No worries, let's have a quick chat. Tell me about your ideas and I'll help you figure out the right solution for your content.</p>
-        <div class="cta" style="margin:0"><a class="btn" href="https://wa.me/6281250000672" target="_blank" rel="noopener">Chat on WhatsApp ↗</a><a class="btn g" href="mailto:welvinpahlevi@gmail.com">Email Welvin ↗</a></div>
-      </div>
+      <ol class="how"><li><b>Fill in the form</b> with your project and the package you like.</li><li><b>Hit submit</b> and it comes straight to me. No need to open WhatsApp or email.</li><li><b>I reply</b> with a scene idea and the next steps.</li></ol>
     </div>
     <form id="fm" novalidate>
       <h3>Tell me about your project</h3>
@@ -255,15 +326,21 @@ footer a:hover{color:var(--ink)}
       </div>
       <label>WhatsApp number (optional)<input id="f-wa" name="whatsapp" type="tel" autocomplete="tel"></label>
       <div class="row">
-        <label>Service<select id="f-svc" name="service"><option value="">Select a service</option><option>Video Editing</option><option>Video Editing + Content Planning</option><option>Content Planning / Scriptwriting</option><option>Social Media Management</option><option>Custom Requirements</option><option>Not Sure Yet</option></select></label>
-        <label>How many videos?<select id="f-qty" name="quantity"><option value="">Select video quantity</option><option>Single Video</option><option>3 Videos / Month</option><option>5 Videos / Month</option><option>10 Videos / Month</option><option>Custom Quantity</option><option>Not Sure Yet</option></select></label>
+        <label>Service<select id="f-svc" name="service"><option value="">Select a service</option><option>Signature (talking video + graphics)</option><option>Essential (clean talking video)</option><option>Faceless 3D</option><option>Video Editing + Content Planning</option><option>Content Planning / Scriptwriting</option><option>Social Media Management</option><option>Custom Requirements</option><option>Not Sure Yet</option></select></label>
+        <label>Package<select id="f-qty" name="quantity"><option value="">Select a package</option><option>Growth (8 videos / month)</option><option>Momentum (4 videos / month)</option><option>Custom package</option><option>Single video</option><option>Not sure yet</option></select></label>
       </div>
       <label>Project details<textarea id="f-det" name="details"></textarea></label>
+      <input id="f-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="err" id="ferr" role="alert"></p>
-      <button class="btn" type="submit">Submit inquiry ↗</button>
+      <button class="btn" type="submit" id="f-btn">Submit inquiry ↗</button>
       <p class="fhint">Your email address is required so Welvin can get back to you. WhatsApp is optional.</p>
-      <div class="done" id="done"><p>Your inquiry is ready. Choose how to send it:</p><div class="cta"><a class="btn" id="d-wa" target="_blank" rel="noopener">Send on WhatsApp ↗</a><a class="btn g" id="d-em">Send by email ↗</a></div></div>
+      <div class="done" id="done" role="status"><p id="d-msg">Your inquiry is ready. Choose how to send it:</p><div class="cta"><a class="btn" id="d-wa" target="_blank" rel="noopener">Send on WhatsApp ↗</a><a class="btn g" id="d-em">Send by email ↗</a></div></div>
     </form>
+    <div class="chat">
+      <div><h3>Not sure where to start?</h3>
+      <p>No worries, skip the form and let's have a quick chat. Tell me about your ideas and I'll help you find the right package.</p></div>
+      <div class="cta" style="margin:0"><a class="btn" href="https://wa.me/6281250000672" target="_blank" rel="noopener">Chat on WhatsApp ↗</a><a class="btn g" href="mailto:welvinpahlevi@gmail.com">Email Welvin ↗</a></div>
+    </div>
   </div>
 </div></section>
 
@@ -295,16 +372,29 @@ const S=[
  ["Collaborative editing","Your footage and brief, with creative suggestions from me.",'<circle cx="14" cy="14" r="5"/><circle cx="27" cy="16" r="4"/><path d="M5 33c1.5-6 5-9 9-9s7.5 3 9 9M23 26c1.2-1.4 2.6-2 4-2 3 0 6 2.4 7 8"/>']
 ];
 const K=["Video editing and sequencing","Storytelling and pacing","Motion graphics","Color grading and correction","Sound design and audio editing","Transitions and visual effects","Typography and text animation"];
-const P=[
- {g:"One-time project",n:"Single video",q:"1 video · up to 60 seconds",a:"$75",b:"Get started"},
- {g:"Monthly package",n:"Starter",q:"3 videos / month",a:"$195",per:"$65 / video",sv:"Save $30",b:"Choose Starter"},
- {g:"Monthly package",n:"Growth",q:"5 videos / month",a:"$300",per:"$60 / video",sv:"Save $75",b:"Choose Growth"},
- {g:"Monthly package",n:"Pro",q:"10 videos / month",a:"$550",per:"$55 / video",sv:"Save $200",b:"Choose Pro",best:1}
+/* single videos: Signature is Welvin's hero edit */
+const T=[
+ {n:"Signature",s:"Talking video + moving graphics",p:90,best:1,f:"Good for explaining a product, an offer, numbers or a lesson.",i:["Everything in Essential","Animated text, icons and charts","Visuals that appear around you as you talk"]},
+ {n:"Essential",s:"Clean talking video, no graphics",p:50,f:"Good for talking-head videos, podcast clips, tips and testimonials.",i:["Clean cuts and pacing","Animated captions","B-roll, sound design and SFX"]},
+ {n:"Faceless 3D",s:"Animated video, no camera needed",p:150,from:1,f:"Good for explainers, stories and brand videos when you'd rather not be on camera.",i:["Built from your script or idea","3D scenes, characters and charts","Synced to a voiceover"]}
 ];
+/* monthly packages: all built on Signature videos */
+const M=[
+ {n:"Momentum",r:"1 video a week",w:"4 Signature videos a month",p:330,full:360,i:["Talking video + moving graphics","A steady weekly presence","2 revision rounds per video"],b:"Choose Momentum"},
+ {n:"Growth",r:"2 videos a week",w:"8 Signature videos a month",p:620,full:720,best:1,i:["Everything in Momentum","Twice the content, lowest price per video","The posting rhythm that grows an audience"],b:"Choose Growth"},
+ {n:"Custom",r:"Built around you",w:"Mix Essential, Signature and Faceless 3D",talk:1,i:["Any number of videos","Any mix of edit types","Content planning on request"],b:"Plan a custom package"}
+];
+const usd=v=>"$"+v.toLocaleString("en-US");
 const msg=t=>WA+"?text="+encodeURIComponent(t);
 document.getElementById("svc").innerHTML=S.map(s=>`<div class="glass"><svg viewBox="0 0 40 40" fill="none" stroke="#d8b46a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
 document.getElementById("skills").innerHTML=K.map(k=>`<li>${k}<i>✓</i></li>`).join("");
-document.getElementById("price").innerHTML=P.map(p=>`<div class="plan glass${p.best?" best":""}">${p.best?'<span class="badge">Most value</span>':""}<p class="grp" style="margin:0">${p.g}</p><h3>${p.n}</h3><span class="tag">${p.q}</span><span class="amt">${p.a}</span>${p.per?`<span class="per">${p.per}</span><span class="save">${p.sv}</span>`:'<span class="per">Full upfront payment</span>'}<span class="sp"></span><a class="btn${p.best?"":" g"}" href="${msg(`Hi Welvin, I'm interested in the ${p.n} package (${p.q}).`)}" target="_blank" rel="noopener">${p.b} ↗</a></div>`).join("");
+document.getElementById("mp").innerHTML=M.map(m=>{
+ const per=m.talk?0:Math.round(m.p/parseInt(m.w));
+ const price=m.talk?`<span class="amt talk">Let's talk</span><span class="was">Priced to your plan</span>`
+  :`<span class="amt">${usd(m.p)}<small>/ month</small></span><span class="was"><s>${usd(m.full)}</s>about ${usd(per)} per video</span><span class="save">Save ${usd(m.full-m.p)} a month</span>`;
+ const text=m.talk?"Hi Welvin, I'd like to plan a custom monthly package.":`Hi Welvin, I'm interested in the ${m.n} package (${m.w}, ${usd(m.p)}/month).`;
+ return `<div class="mpk glass${m.best?" best":""}">${m.best?'<span class="badge">Most value</span>':""}<span class="rhythm">${m.r}</span><h3>${m.n}</h3><p class="what">${m.w}</p>${price}<ul>${m.i.map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn${m.best?"":" g"}" href="${msg(text)}" target="_blank" rel="noopener">${m.b} ↗</a></div>`}).join("");
+document.getElementById("tiers").innerHTML=T.map(t=>`<div class="srow${t.best?" best":""}"><div class="si"><h3>${t.n}${t.best?`<span class="stag">Welvin's signature</span>`:""}</h3><p class="sub">${t.s}</p><p class="for">${t.f}</p></div><ul>${t.i.map(x=>`<li>${x}</li>`).join("")}</ul><div class="sp"><span class="amt">${t.from?"<i>From</i>":""}${usd(t.p)}<small>/ video</small></span><a class="btn g" href="${msg(`Hi Welvin, I'd like to order one ${t.n} video.`)}" target="_blank" rel="noopener">Order one ↗</a></div></div>`).join("");
 
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
@@ -369,15 +459,32 @@ document.getElementById("prev").addEventListener("click",()=>step(-1));
 document.getElementById("next").addEventListener("click",()=>step(1));
 rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
 
-const fm=document.getElementById("fm"),ferr=document.getElementById("ferr"),done=document.getElementById("done");
-fm.addEventListener("submit",e=>{e.preventDefault();
+/* Google Sheet inbox: paste the Apps Script web app URL here (see SETUP-FORM-GOOGLE-SHEET.md).
+   Empty = old behaviour (the visitor sends the inquiry by WhatsApp or email). */
+const SHEET_URL="https://script.google.com/macros/s/AKfycbwtrgvz8hTRBu0zrkcOwQnJ1YTh-bmW8hl2yN1Lt4ESV2Xusc1l5a1tF7bEj00lyfhl2Q/exec";
+const fm=document.getElementById("fm"),ferr=document.getElementById("ferr"),done=document.getElementById("done"),fbtn=document.getElementById("f-btn"),dmsg=document.getElementById("d-msg"),dwa=document.getElementById("d-wa"),dem=document.getElementById("d-em");
+fm.addEventListener("submit",async e=>{e.preventDefault();
  const v=id=>document.getElementById(id).value.trim(),em=v("f-email");
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ferr.textContent="Please enter a valid email address.";document.getElementById("f-email").focus();done.style.display="none";return}
- ferr.textContent="";
- const lines=["Hi Welvin, I'd like to work with you.","",`Name: ${v("f-name")||"-"}`,`Email: ${em}`,`WhatsApp: ${v("f-wa")||"-"}`,`Service: ${v("f-svc")||"-"}`,`Videos: ${v("f-qty")||"-"}`,"",`Project details: ${v("f-det")||"-"}`].join("\n");
- document.getElementById("d-wa").href=msg(lines);
- document.getElementById("d-em").href=`mailto:${EM}?subject=${encodeURIComponent("Project inquiry"+(v("f-name")?" from "+v("f-name"):""))}&body=${encodeURIComponent(lines)}`;
- done.style.display="block";done.scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"})});
+ ferr.textContent="";dwa.style.display=dem.style.display="";
+ const who=v("f-name")||em;
+ const lines=["Hi Welvin, I'd like to work with you.","",`Name: ${v("f-name")||"-"}`,`Email: ${em}`,`WhatsApp: ${v("f-wa")||"-"}`,`Service: ${v("f-svc")||"-"}`,`Package: ${v("f-qty")||"-"}`,"",`Project details: ${v("f-det")||"-"}`].join("\n");
+ dwa.href=msg(lines);
+ dem.href=`mailto:${EM}?subject=${encodeURIComponent("Project inquiry"+(v("f-name")?" from "+v("f-name"):""))}&body=${encodeURIComponent(lines)}`;
+ const show=()=>{done.style.display="block";done.scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"})};
+ if(v("f-hp")){fm.reset();dmsg.textContent="Thank you! Your inquiry has been sent.";dwa.style.display=dem.style.display="none";show();return}
+ if(!SHEET_URL){dmsg.textContent="Your inquiry is ready. Choose how to send it:";show();return}
+ fbtn.disabled=true;fbtn.textContent="Sending…";
+ try{
+  const p=new URLSearchParams({name:v("f-name"),email:em,whatsapp:v("f-wa"),service:v("f-svc"),package:v("f-qty"),details:v("f-det"),page:location.href,ref:document.referrer});
+  await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:p});
+  fm.reset();
+  dmsg.textContent="Thank you! Your inquiry has been sent. Welvin will get back to you within 1 working day. Want a faster reply? Message him directly:";
+  dwa.href=msg(`Hi Welvin, I just sent an inquiry through your website. My name is ${who}.`);dem.style.display="none";
+ }catch(err){
+  dmsg.textContent="Something went wrong while sending. You can still send your inquiry this way:";
+ }
+ fbtn.disabled=false;fbtn.textContent="Submit inquiry ↗";show()});
 
 /* hero animation only runs while the hero is on screen, the tab is visible and no reel is open */
 let vis=true,raf=0,lastF=0;
