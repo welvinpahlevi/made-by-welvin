@@ -343,7 +343,7 @@ rail.innerHTML=R.map((r,i)=>`<button class="reel" data-i="${i}" aria-label="Play
 const reels=[...rail.querySelectorAll(".reel")];
 const fine=matchMedia("(hover: hover)").matches;
 const lb=document.getElementById("lb"),lv=document.getElementById("lv"),lt=document.getElementById("lt");
-function openLb(i){reels.forEach(r=>r.querySelector("video").pause());sr.pause();lv.src=R[i].k+".mp4";lv.poster=R[i].k+".jpg";lt.textContent=R[i].t;lb.showModal();lv.muted=false;lv.play().catch(()=>{})}
+function openLb(i){reels.forEach(r=>r.querySelector("video").pause());sr.pause();lv.src=R[i].k+".mp4";lv.poster=R[i].k+".jpg";lt.textContent=R[i].t;lb.showModal();lv.muted=false;lv.play().catch(()=>{document.getElementById("ld").style.display="none"})}
 function closeLb(){lv.pause();lv.removeAttribute("src");lv.load();if(!still)sr.play().catch(()=>{});if(lb.open)lb.close()}
 reels.forEach((el,i)=>{const v=el.querySelector("video");
  if(fine&&!still){el.addEventListener("mouseenter",()=>{v.play().catch(()=>{})});el.addEventListener("mouseleave",()=>{v.pause()})}
@@ -386,6 +386,7 @@ const ld=document.getElementById("ld");
 lv.addEventListener("waiting",()=>ld.style.display="grid");
 lv.addEventListener("playing",()=>ld.style.display="none");
 lv.addEventListener("loadstart",()=>ld.style.display="grid");
+["pause","canplay","error"].forEach(ev=>lv.addEventListener(ev,()=>{if(lv.paused||ev==="error")ld.style.display="none"}));
 paintHero(0);kick();
 }
 </script>
