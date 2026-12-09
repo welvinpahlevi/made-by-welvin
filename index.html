@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Welvin Portfolio</title>
+<title>Made by Welvin | Short-Form Video Editor</title>
+<meta name="description" content="Welvin is a short-form video editor making talking-head reels, faceless explainers, motion graphics and promo videos. Selected work, services, pricing and contact.">
+<meta property="og:title" content="Made by Welvin | Short-Form Video Editor">
+<meta property="og:description" content="Short-form video editing, made with purpose. Talking heads, faceless explainers, motion graphics.">
+<meta property="og:image" content="https://made-by-welvin.vercel.app/showreel.jpg">
+<meta property="og:type" content="website">
 <meta name="claude:search" content="A dark cinematic portfolio site for a short-form video editor. A letterboxed hero with drifting gold light and glass panels around a vertical showreel, a rail of vertical reels that preview on hover and open in a player, services, skills and toolkit, pricing packages, extra services, important notes and an inquiry form that hands off to WhatsApp or email. Black, champagne gold and frosted glass, like a film studio title card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,20 +42,20 @@ nav .links a:hover{color:var(--ink)}
 .btn.g{background:var(--gl);color:var(--ink);border:1px solid var(--rim)}
 .btn.g:hover{background:rgba(255,255,255,.12)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.hero{position:relative;height:100svh;min-height:640px;max-height:1100px;overflow:hidden;display:flex;flex-direction:column}
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .bar{position:relative;z-index:2;height:clamp(28px,6vh,64px);background:#000}
-.frame{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(5vw,16px) clamp(24px,5vh,56px)}
+.frame{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(72px,10vh,110px) max(5vw,16px) clamp(24px,5vh,56px)}
 .frame::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,5,5,.8));pointer-events:none}
 .title{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;max-width:1240px;width:100%;margin:0 auto}
 .kick{color:var(--gold);font-weight:500;margin:0 0 16px}
-.head{font-size:clamp(52px,8.4vw,128px);line-height:.88;letter-spacing:-.04em}
+.head{font-size:clamp(48px,min(8.4vw,11vh),128px);line-height:.88;letter-spacing:-.04em}
 .head span{color:var(--gold)}
 .sub{font-size:17px;color:var(--soft);max-width:34em;margin:22px 0 0}
 .sub b{color:var(--ink);font-weight:600}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .side{display:grid;gap:12px;justify-items:end;text-align:right}
-.vid{position:relative;height:min(64svh,700px);aspect-ratio:9/16;border-radius:24px;overflow:hidden;padding:6px}
+.vid{position:relative;height:min(60svh,700px);min-height:380px;aspect-ratio:9/16;border-radius:24px;overflow:hidden;padding:6px}
 .vid video{display:block;width:100%;height:100%;object-fit:cover;border-radius:19px;background:#0b0b0b}
 .snd{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .snd svg{width:20px;height:20px}
