@@ -69,7 +69,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .reel .scr{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0b0b0b;border:1px solid var(--line)}
 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .reel:hover video{transform:scale(1.04)}
-.reel .cap{position:absolute;left:10px;right:10px;bottom:10px;border-radius:12px;padding:12px 14px}
+.reel .cap{position:absolute;left:10px;right:10px;bottom:10px;border-radius:12px;padding:12px 14px;background:rgba(12,11,9,.78);border:1px solid var(--rim);backdrop-filter:none;-webkit-backdrop-filter:none}
+.reel .fmt{background:rgba(12,11,9,.7);backdrop-filter:none;-webkit-backdrop-filter:none}
 .reel .cap p{margin:2px 0 0;font-size:13px;color:var(--soft)}
 .reel .fmt{position:absolute;top:12px;left:12px;font-size:13px;padding:4px 10px;border-radius:999px}
 .pl{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
@@ -134,7 +135,9 @@ textarea{min-height:120px;resize:vertical}
 .done .cta{margin:0}
 .fhint{font-size:13px;color:var(--mut);margin:0}
 dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none}
-dialog::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(8px)}
+dialog::backdrop{background:rgba(0,0,0,.94)}
+.lbin .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px;pointer-events:none}
+.lbv{position:relative}
 .lbin{display:grid;gap:12px;justify-items:center}
 .lbin video{height:min(82svh,900px);aspect-ratio:9/16;max-width:92vw;border-radius:18px;background:#000}
 .lbbar{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%}
@@ -264,7 +267,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </div></section>
 
-<dialog id="lb" aria-label="Reel player"><div class="lbin"><div class="lbbar"><h3 id="lt"></h3><button class="glass" id="lx" aria-label="Close">×</button></div><video id="lv" controls playsinline></video></div></dialog>
+<dialog id="lb" aria-label="Reel player"><div class="lbin"><div class="lbbar"><h3 id="lt"></h3><button class="glass" id="lx" aria-label="Close">×</button></div><div class="lbv"><video id="lv" controls playsinline preload="auto"></video><div class="ld" id="ld">Loading…</div></div></div></dialog>
 
 <footer><div class="wrap">
   <a class="logo" href="#top">made by welvin<span style="color:var(--gold)">.</span></a>
@@ -306,10 +309,11 @@ document.getElementById("price").innerHTML=P.map(p=>`<div class="plan glass${p.b
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 function rr(x,a,b,w,h,r){r=Math.min(r,w/2,h/2);x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
-function fit(cv){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;
+const lowP=matchMedia("(pointer: coarse)").matches||innerWidth<900;
+function fit(cv,cap){const d=Math.min(devicePixelRatio||1,cap||1.5),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;
  if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const x=cv.getContext("2d");x.setTransform(d,0,0,d,0,0);return{x,w,h}}
 const gn=document.createElement("canvas");gn.width=gn.height=160;{const g=gn.getContext("2d"),im=g.createImageData(160,160);for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=22}g.putImageData(im,0,0)}
-const bok=Array.from({length:34},()=>({x:rnd(),y:rnd(),r:.02+rnd()*.09,s:.2+rnd()*.8,a:.05+rnd()*.18}));
+const bok=Array.from({length:lowP?14:28},()=>({x:rnd(),y:rnd(),r:.02+rnd()*.09,s:.2+rnd()*.8,a:.05+rnd()*.18}));
 const pan=Array.from({length:7},(_,i)=>({x:.12+i*.13+rnd()*.05,y:.25+rnd()*.4,z:.4+rnd()*.9,rot:(rnd()-.5)*.5,ph:rnd()*6}));
 let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function hero(c,t){const{x,w,h}=c;
@@ -362,13 +366,27 @@ fm.addEventListener("submit",e=>{e.preventDefault();
  document.getElementById("d-em").href=`mailto:${EM}?subject=${encodeURIComponent("Project inquiry"+(v("f-name")?" from "+v("f-name"):""))}&body=${encodeURIComponent(lines)}`;
  done.style.display="block";done.scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"})});
 
-let dirty=true;
-const ro=new ResizeObserver(()=>{dirty=true;if(still)draw(0)});ro.observe(document.body);
-function draw(ms){const t=ms/1000;
- const c=fit(hc);if(c)hero(c,still?3:t);
- const vt=sr.currentTime||0,s=Math.floor(vt%60),f=Math.floor((vt%1)*30);tc.textContent=`Showreel 2026 · 00:${String(s).padStart(2,"0")}:${String(f).padStart(2,"0")}`;
- dirty=false;if(!still)requestAnimationFrame(draw)}
-requestAnimationFrame(draw);
+/* hero animation only runs while the hero is on screen, the tab is visible and no reel is open */
+let vis=true,raf=0,lastF=0;
+const active=()=>!still&&vis&&!document.hidden&&!lb.open;
+function kick(){
+ if(active()&&!raf)raf=requestAnimationFrame(draw);
+ if(still||lb.open)return;
+ if(vis&&!document.hidden){if(sr.paused)sr.play().catch(()=>{})}else if(!sr.paused)sr.pause()}
+const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick()});io.observe(hc);
+document.addEventListener("visibilitychange",kick);
+lb.addEventListener("close",kick);
+function paintHero(ms){const c=fit(hc,lowP?1:1.5);if(c)hero(c,still?3:ms/1000)}
+function draw(ms){raf=0;if(!active())return;
+ if(ms-lastF>=(lowP?40:16)){lastF=ms;paintHero(ms);
+  const vt=sr.currentTime||0,s=Math.floor(vt%60),f=Math.floor((vt%1)*30);tc.textContent=`Showreel 2026 · 00:${String(s).padStart(2,"0")}:${String(f).padStart(2,"0")}`}
+ raf=requestAnimationFrame(draw)}
+const ro=new ResizeObserver(()=>{if(still||!active())paintHero(0)});ro.observe(document.body);
+const ld=document.getElementById("ld");
+lv.addEventListener("waiting",()=>ld.style.display="grid");
+lv.addEventListener("playing",()=>ld.style.display="none");
+lv.addEventListener("loadstart",()=>ld.style.display="grid");
+paintHero(0);kick();
 }
 </script>
 </body>
