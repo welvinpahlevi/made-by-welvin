@@ -1,190 +1,370 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b20">
-  <title>Made by Welvin | Short-Form Video Editor</title>
-  <meta name="description" content="Short-form video editing by Made by Welvin. Creative editing, visual storytelling and content support for brands, businesses and creators.">
-  <meta property="og:title" content="Made by Welvin | Short-Form Video Editor">
-  <meta property="og:description" content="Make every second count. Short-form videos that capture attention and tell your story.">
-  <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="selected-work.js" defer></script>
-  <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welvin Portfolio</title>
+<meta name="claude:search" content="A dark cinematic portfolio site for a short-form video editor. A letterboxed hero with drifting gold light and glass panels around a vertical showreel, a rail of vertical reels that preview on hover and open in a player, services, skills and toolkit, pricing packages, extra services, important notes and an inquiry form that hands off to WhatsApp or email. Black, champagne gold and frosted glass, like a film studio title card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and expensive: a film studio's title card, not a template
+   IDEA the page is a cinema screen: letterboxed showreel, then the reels laid out like a film strip
+   PICTURE full-screen canvas of drifting gold light, bokeh and floating glass panels around the vertical showreel
+   COLOUR fixed night world: black #050505, warm white #f2eee6, champagne gold #d8b46a, glass at 6–10% white
+   TYPE Archivo expanded 800 for titles + Inter for text
+   LAYOUT hero: headline low-left, showreel right; then reels rail, services, craft, pricing, extras, notes, contact form */
+:root{color-scheme:dark;--bg:#050505;--ink:#f2eee6;--mut:#8f8a80;--soft:#cfc9bd;--gold:#d8b46a;--gl:rgba(255,255,255,.06);--rim:rgba(255,255,255,.14);--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,64px)}
+h3{font-size:19px;font-weight:700;font-stretch:110%}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid var(--rim);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:22px;padding:8px 8px 8px 22px;border-radius:999px;width:min(820px,calc(100% - 32px))}
+.logo{font:800 18px Archivo,sans-serif;font-stretch:125%;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.logo span{color:var(--gold)}
+nav .links{display:flex;gap:20px;margin-left:auto}
+nav .links a{text-decoration:none;color:#bdb8ad;font-size:15px}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--gold);color:#120e05;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:15px;white-space:nowrap;font-family:inherit}
+.btn:hover{background:#e7c788}
+.btn.g{background:var(--gl);color:var(--ink);border:1px solid var(--rim)}
+.btn.g:hover{background:rgba(255,255,255,.12)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{position:relative;height:100svh;min-height:640px;max-height:1100px;overflow:hidden;display:flex;flex-direction:column}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.bar{position:relative;z-index:2;height:clamp(28px,6vh,64px);background:#000}
+.frame{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(5vw,16px) clamp(24px,5vh,56px)}
+.frame::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,5,5,.8));pointer-events:none}
+.title{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;max-width:1240px;width:100%;margin:0 auto}
+.kick{color:var(--gold);font-weight:500;margin:0 0 16px}
+.head{font-size:clamp(52px,8.4vw,128px);line-height:.88;letter-spacing:-.04em}
+.head span{color:var(--gold)}
+.sub{font-size:17px;color:var(--soft);max-width:34em;margin:22px 0 0}
+.sub b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.side{display:grid;gap:12px;justify-items:end;text-align:right}
+.vid{position:relative;height:min(64svh,700px);aspect-ratio:9/16;border-radius:24px;overflow:hidden;padding:6px}
+.vid video{display:block;width:100%;height:100%;object-fit:cover;border-radius:19px;background:#0b0b0b}
+.snd{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.snd svg{width:20px;height:20px}
+.tc{font:500 13px Inter,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head p{color:var(--mut);max-width:30em;margin:14px 0 0}
+.lnk{color:var(--gold);text-decoration:none;font-weight:600;white-space:nowrap}
+.lnk:hover{text-decoration:underline}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.reel{flex:0 0 clamp(240px,24vw,300px);scroll-snap-align:start;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.reel .scr{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0b0b0b;border:1px solid var(--line)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.reel:hover video{transform:scale(1.04)}
+.reel .cap{position:absolute;left:10px;right:10px;bottom:10px;border-radius:12px;padding:12px 14px}
+.reel .cap p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.reel .fmt{position:absolute;top:12px;left:12px;font-size:13px;padding:4px 10px;border-radius:999px}
+.pl{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.pl::after{content:"";border-left:11px solid #120e05;border-block:7px solid transparent;margin-left:3px}
+.reel .meta{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:14px;color:var(--mut)}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ctrl button{width:48px;height:48px;border-radius:50%;color:var(--ink);cursor:pointer;font-size:18px}
+.note{font-size:13px;color:var(--mut);margin:16px 0 0}
+.glow{position:relative}
+.glow::before{content:"";position:absolute;inset:6% 20% auto;height:50%;background:radial-gradient(closest-side,rgba(216,180,106,.15),transparent);pointer-events:none}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc div{border-radius:20px;padding:24px 22px 28px}
+.svc svg{width:40px;height:40px;margin-bottom:20px}
+.svc p{color:var(--mut);margin:10px 0 0;font-size:15px}
+.after{margin-top:32px}
+.craft{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.skills{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.skills li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font:700 clamp(19px,2.2vw,26px)/1.2 Archivo,sans-serif;font-stretch:110%}
+.skills li i{font-style:normal;color:var(--gold);font:500 14px Inter,sans-serif;align-self:center}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.tools div{border-radius:16px;padding:20px;display:grid;gap:14px}
+.tools b{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(216,180,106,.14);color:var(--gold);font:800 16px Archivo,sans-serif}
+.price{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{position:relative;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:6px}
+.plan.best{border-color:var(--gold);background:linear-gradient(160deg,rgba(216,180,106,.16),rgba(255,255,255,.03))}
+.plan .tag{color:var(--mut);font-size:14px}
+.plan .amt{font:800 clamp(40px,4.4vw,56px)/1 Archivo,sans-serif;font-stretch:110%;margin:14px 0 4px}
+.plan .per{color:var(--soft);font-size:15px}
+.plan .save{color:var(--gold);font-size:14px;font-weight:600}
+.plan .btn{margin-top:auto}
+.plan .sp{flex:1;min-height:18px}
+.badge{position:absolute;top:-12px;right:18px;background:var(--gold);color:#120e05;font-size:13px;font-weight:600;padding:3px 12px;border-radius:999px}
+.grp{color:var(--mut);font-size:14px;margin:0 0 10px}
+.fine{color:var(--mut);font-size:14px;margin:22px 0 0;max-width:60em}
+.extra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center;border-radius:28px;padding:clamp(28px,5vw,56px)}
+.extra ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.extra li{border:1px solid var(--line);border-radius:14px;padding:18px;font-weight:600;background:rgba(255,255,255,.03)}
+.extra p{color:var(--mut);margin:14px 0 22px}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;border-top:1px solid var(--line);position:relative}
+.notes::before{content:"";position:absolute;top:-1px;left:0;width:62%;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.notes div{padding-top:24px}
+.notes p{color:var(--mut);margin:8px 0 0;font-size:15px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:start;border-radius:28px;padding:clamp(24px,5vw,56px);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;left:-10%;top:-30%;width:60%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(216,180,106,.2),transparent);pointer-events:none}
+.contact h2{font-size:clamp(38px,5.4vw,72px);position:relative}
+.contact h2 span{color:var(--gold)}
+.lead{color:var(--soft);margin:18px 0 0;max-width:30em;position:relative}
+.chat{margin-top:36px;padding-top:28px;border-top:1px solid var(--line);position:relative}
+.chat h3{font-size:18px}
+.chat p{color:var(--mut);margin:8px 0 18px;font-size:15px}
+form{display:grid;gap:14px;position:relative}
+form h3{font-size:18px;margin-bottom:4px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--rim);background:rgba(0,0,0,.35);color:var(--ink);font:16px Inter,sans-serif}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+select option{background:#111;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.err{color:#ff9b8a;font-size:14px;min-height:1em;margin:0}
+.done{display:none;border-radius:14px;padding:18px;border:1px solid var(--gold);background:rgba(216,180,106,.08)}
+.done p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.done .cta{margin:0}
+.fhint{font-size:13px;color:var(--mut);margin:0}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(8px)}
+.lbin{display:grid;gap:12px;justify-items:center}
+.lbin video{height:min(82svh,900px);aspect-ratio:9/16;max-width:92vw;border-radius:18px;background:#000}
+.lbbar{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%}
+.lbbar h3{font-size:17px}
+#lx{width:44px;height:44px;border-radius:50%;color:var(--ink);cursor:pointer;font-size:20px}
+footer{padding:36px max(5vw,16px) 48px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .logo{color:var(--ink)}
+footer nav{all:unset;display:flex;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:1000px){.price{grid-template-columns:repeat(2,minmax(0,1fr))}.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.craft,.extra,.contact{grid-template-columns:1fr}.title{grid-template-columns:1fr}.side{justify-items:start;text-align:left}.hero{height:auto;max-height:none;min-height:100svh}.frame{padding-top:96px}.vid{height:auto;width:min(100%,380px)}}
+@media(max-width:600px){nav .links{display:none}nav{gap:10px}nav>.btn{margin-left:auto}.svc,.price,.notes,.row,.extra ul{grid-template-columns:1fr}.reel{flex-basis:72vw}.sub{font-size:16px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reel video{transition:none}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Made by Welvin home">MADE BY WELVIN<span>.</span></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><span></span><span></span></button>
-    <nav id="main-nav" class="main-nav">
-      <a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
-    </nav>
-    <a class="header-cta" href="https://wa.me/6281250000672" target="_blank" rel="noopener">LET'S TALK <span>↗</span></a>
-  </header>
+<nav class="glass">
+  <a class="logo" href="#top">made by welvin<span>.</span></a>
+  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
+  <a class="btn" href="https://wa.me/6281250000672" target="_blank" rel="noopener">Talk to me</a>
+</nav>
 
-  <main id="top">
-    <section class="hero section-wrap">
-      <div class="hero-reel">
-        <div class="reel-frame">
-          <iframe src="https://drive.google.com/file/d/1KLclYfdH19ce6SAoUNAYLcRdNrc2MYry/preview" title="Made by Welvin showreel" allow="autoplay; encrypted-media" allowfullscreen loading="eager"></iframe>
+<header class="hero" id="top">
+  <canvas id="hc" aria-hidden="true"></canvas>
+  <div class="bar"></div>
+  <div class="frame">
+    <div class="title">
+      <div>
+        <p class="kick">Short-form video editor</p>
+        <h1 class="head">Make every second count<span>.</span></h1>
+        <p class="sub"><b>Hi, I'm Welvin.</b> A short-form video editor with a passion for visual storytelling and creative editing. I enjoy finding the right rhythm, combining visuals, and bringing every detail together to make videos more engaging. Always curious, always learning, always looking for new ways to create better work.</p>
+        <div class="cta"><a class="btn" href="https://wa.me/6281250000672" target="_blank" rel="noopener">Talk to me ↗</a><a class="btn g" href="https://www.instagram.com/madebywelvin/" target="_blank" rel="noopener">Check Instagram ↗</a></div>
+      </div>
+      <div class="side">
+        <div class="vid glass">
+          <video id="sr" src="showreel.mp4" poster="showreel.jpg" autoplay muted loop playsinline preload="auto" aria-label="Welvin showreel 2026"></video>
+          <button class="snd glass" id="snd" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sw" d="M17 9l4 6M21 9l-4 6"/></svg></button>
         </div>
-        <span class="reel-caption">SHOWREEL / 2026</span>
+        <span class="tc" id="tc">Showreel 2026 · 00:00:00</span>
       </div>
-      <div class="hero-content">
-        <p class="eyebrow">SHORT-FORM VIDEO EDITOR</p>
-        <h1>MAKE EVERY<br><em>SECOND COUNT.</em></h1>
-        <p class="intro-label">HI, I'M WELVIN.</p>
-        <p class="hero-lead">I'm a short-form video editor with a passion for visual storytelling and creative editing.</p>
-        <p class="hero-body">I enjoy finding the right rhythm, combining visuals, and bringing every detail together to make videos more engaging.</p>
-        <p class="hero-body">Always curious, always learning, and always looking for new ways to create better work.</p>
-        <div class="button-row">
-          <a class="button button-light" href="https://wa.me/6281250000672" target="_blank" rel="noopener">TALK TO ME <span>↗</span></a>
-          <a class="text-link" href="https://www.instagram.com/madebywelvin/" target="_blank" rel="noopener">CHECK INSTAGRAM ↗</a>
-        </div>
-      </div>
-    </section>
+    </div>
+  </div>
+  <div class="bar"></div>
+</header>
 
-    <section class="section-wrap work-section" id="work">
-      <div class="section-heading">
-        <div><p class="eyebrow">01 / THE PORTFOLIO</p><h2>SELECTED WORK<span>.</span></h2></div>
-        <p>A selection of short-form videos I've worked on.</p>
-      </div>
-      <div class="work-grid" id="work-grid" aria-label="Selected video portfolio">
-        <div class="work-loading">Loading selected work…</div>
-      </div>
-      <div class="section-action">
-        <a class="button button-outline" href="https://www.instagram.com/madebywelvin/" target="_blank" rel="noopener">CHECK MORE ON INSTAGRAM ↗</a>
-      </div>
-    </section>
+<section class="band" id="work"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Selected work</h2><p>A selection of short-form videos I've worked on: talking heads, faceless explainers, motion pieces and event recaps.</p></div>
+    <div class="ctrl"><a class="lnk" href="https://www.instagram.com/madebywelvin/" target="_blank" rel="noopener">Check more on Instagram ↗</a><button class="glass" id="prev" aria-label="Previous reel">←</button><button class="glass" id="next" aria-label="Next reel">→</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Reels"></div>
+  <p class="note">Hover to preview, click to watch with sound.</p>
+</div></section>
 
-    <section class="services-section" id="services">
-      <div class="section-wrap">
-        <div class="section-heading services-heading">
-          <div><p class="eyebrow">02 / WHAT I DO</p><h2>SHORT-FORM VIDEO<br><em>EDITING, MADE WITH PURPOSE.</em></h2></div>
-          <p>From talking-head videos to podcast clips, I help turn raw footage into engaging content designed for digital platforms.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card"><span class="service-number">01</span><h3>Talking-Head Videos</h3><p>Clear, engaging edits that keep the message easy to follow.</p></article>
-          <article class="service-card"><span class="service-number">02</span><h3>Motion Graphics</h3><p>Add movement and visual details to support the story.</p></article>
-          <article class="service-card"><span class="service-number">03</span><h3>Podcast Clips</h3><p>Turn longer conversations into focused, shareable moments.</p></article>
-          <article class="service-card"><span class="service-number">04</span><h3>Video Repurposing</h3><p>Adapt existing footage into content for social platforms.</p></article>
-          <article class="service-card"><span class="service-number">05</span><h3>Promotional Videos</h3><p>Short-form edits for offers, launches, and announcements.</p></article>
-          <article class="service-card"><span class="service-number">06</span><h3>Collaborative Editing</h3><p>Client-provided footage and brief, with creative suggestions from Welvin.</p></article>
-        </div>
-        <div class="section-action">
-          <a class="button button-dark" href="https://wa.me/6281250000672" target="_blank" rel="noopener">TALK ABOUT YOUR PROJECT ↗</a>
-        </div>
-      </div>
-    </section>
+<section class="band glow" id="services"><div class="wrap">
+  <div class="sec-head"><div><h2>Short-form video editing, made with purpose</h2><p>From talking-head videos to podcast clips, I help turn raw footage into engaging content designed for digital platforms.</p></div></div>
+  <div class="svc" id="svc"></div>
+  <div class="after"><a class="btn" href="https://wa.me/6281250000672?text=Hi%20Welvin%2C%20I'd%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Talk about your project ↗</a></div>
+</div></section>
 
-    <section class="section-wrap toolkit-section" id="toolkit">
-      <div class="tool-panel">
-        <p class="eyebrow">03 / THE CRAFT</p><h2>MY SKILLS</h2>
-        <ul><li>Video Editing &amp; Sequencing</li><li>Storytelling &amp; Pacing</li><li>Motion Graphics</li><li>Color Grading &amp; Correction</li><li>Sound Design &amp; Audio Editing</li><li>Transitions &amp; Visual Effects</li><li>Typography &amp; Text Animation</li></ul>
-      </div>
-      <div class="tool-panel tools-panel">
-        <p class="eyebrow">04 / THE TOOLS</p><h2>CREATIVE TOOLKIT</h2>
-        <ul class="tool-list"><li>CapCut</li><li>Adobe After Effects</li><li>Canva</li><li>Claude AI</li></ul>
-      </div>
-    </section>
+<section class="band"><div class="wrap craft">
+  <div><h2>My skills</h2><ul class="skills" id="skills"></ul></div>
+  <div><h2>Creative toolkit</h2>
+    <div class="tools">
+      <div class="glass"><b>Cc</b>CapCut</div>
+      <div class="glass"><b>Ae</b>Adobe After Effects</div>
+      <div class="glass"><b>Ca</b>Canva</div>
+      <div class="glass"><b>Cl</b>Claude AI</div>
+    </div>
+  </div>
+</div></section>
 
-    <section class="section-wrap pricing-section" id="pricing">
-      <div class="section-heading">
-        <div><p class="eyebrow">05 / INVEST IN YOUR CONTENT</p><h2>PRICING &amp; PACKAGES<span>.</span></h2></div>
-        <p>Flexible options for your content needs.</p>
-      </div>
-      <div class="single-price">
-        <div><span class="mini-label">ONE-TIME PROJECT</span><h3>Single Video</h3><p>1 video · Up to 60 seconds</p></div>
-        <strong>$75</strong>
-        <a class="small-link" href="#contact" data-package="Single Video">GET STARTED ↗</a>
-      </div>
-      <p class="mini-label monthly-label">MONTHLY PACKAGES</p>
-      <div class="package-grid">
-        <article class="package-card">
-          <p class="package-name">STARTER</p><p class="package-volume">3 VIDEOS / MONTH</p><h3>$195</h3><p class="per-video">$65 <span>/ video</span></p><p class="saving">Save $30</p>
-          <a class="button button-outline package-button" href="#contact" data-package="3 Videos / Month">CHOOSE STARTER ↗</a>
-        </article>
-        <article class="package-card">
-          <p class="package-name">GROWTH</p><p class="package-volume">5 VIDEOS / MONTH</p><h3>$300</h3><p class="per-video">$60 <span>/ video</span></p><p class="saving">Save $75</p>
-          <a class="button button-outline package-button" href="#contact" data-package="5 Videos / Month">CHOOSE GROWTH ↗</a>
-        </article>
-        <article class="package-card package-featured">
-          <span class="value-tag">MOST VALUE</span><p class="package-name">PRO</p><p class="package-volume">10 VIDEOS / MONTH</p><h3>$550</h3><p class="per-video">$55 <span>/ video</span></p><p class="saving">Save $200</p>
-          <a class="button button-light package-button" href="#contact" data-package="10 Videos / Month">CHOOSE PRO ↗</a>
-        </article>
-      </div>
-      <p class="pricing-note">All packages are based on a maximum final video duration of 60 seconds per credit. Longer videos require additional credits.</p>
-    </section>
+<section class="band glow" id="pricing"><div class="wrap">
+  <div class="sec-head"><div><h2>Pricing and packages</h2><p>Flexible options for your content needs.</p></div></div>
+  <div class="price" id="price"></div>
+  <p class="fine">All packages are based on a maximum final video duration of 60 seconds per credit. Longer videos require additional credits.</p>
+</div></section>
 
-    <section class="additional-section">
-      <div class="section-wrap additional-inner">
-        <div><p class="eyebrow">06 / MORE WAYS TO WORK TOGETHER</p><h2>NEED MORE THAN<br>VIDEO EDITING?</h2></div>
-        <div class="additional-copy">
-          <p>Additional creative and marketing support to help you plan, create, and manage your content.</p>
-          <div class="service-tags"><span>Content Planning</span><span>Scriptwriting</span><span>Storyboarding</span><span>Social Media Management</span></div>
-          <p class="custom-note">Available upon request. Custom pricing based on your needs.</p>
-          <a class="text-link light-link" href="#contact" data-service="Custom Requirements">ASK ABOUT CUSTOM SERVICES ↗</a>
-        </div>
-      </div>
-    </section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="extra glass">
+    <div><h2>Need more than video editing?</h2><p>Additional creative and marketing support to help you plan, create and manage your content. Available upon request, with custom pricing based on your needs.</p>
+      <a class="btn" href="https://wa.me/6281250000672?text=Hi%20Welvin%2C%20I'd%20like%20to%20ask%20about%20custom%20services." target="_blank" rel="noopener">Ask about custom services ↗</a></div>
+    <ul><li>Content planning</li><li>Scriptwriting</li><li>Storyboarding</li><li>Social media management</li></ul>
+  </div>
+</div></section>
 
-    <section class="section-wrap notes-section">
-      <p class="eyebrow">07 / BEFORE WE START</p><h2>IMPORTANT NOTES<span>.</span></h2>
-      <div class="notes-grid">
-        <p><b>Video Duration</b><br>1 credit covers up to 60 seconds of final video.</p>
-        <p><b>Payment</b><br>Single orders require full upfront payment. Monthly packages require a 50% deposit and 50% balance before final delivery.</p>
-        <p><b>Package Validity</b><br>Monthly packages are valid for 30 days from the initial payment date.</p>
-        <p><b>Custom Services</b><br>Additional creative and marketing services are quoted separately.</p>
-      </div>
-      <p class="fine-print">Full project scope, timelines, and terms will be discussed and agreed upon before the project begins.</p>
-    </section>
+<section class="band"><div class="wrap">
+  <div class="sec-head"><div><h2>Before we start</h2><p>Full project scope, timelines and terms are discussed and agreed upon before the project begins.</p></div></div>
+  <div class="notes">
+    <div><h3>Video duration</h3><p>1 credit covers up to 60 seconds of final video.</p></div>
+    <div><h3>Payment</h3><p>Single orders require full upfront payment. Monthly packages require a 50% deposit and the 50% balance before final delivery.</p></div>
+    <div><h3>Package validity</h3><p>Monthly packages are valid for 30 days from the initial payment date.</p></div>
+    <div><h3>Custom services</h3><p>Additional creative and marketing services are quoted separately.</p></div>
+  </div>
+</div></section>
 
-    <section class="contact-section" id="contact">
-      <div class="section-wrap">
-        <div class="contact-heading"><p class="eyebrow">08 / LET'S CONNECT</p><h2>LET'S MAKE GREAT<br><em>THINGS HAPPEN</em><br>TOGETHER.</h2><p>Have a project in mind? Tell me a little about what you need, and let's find the right solution for your content.</p></div>
-        <form class="contact-form" id="consultation-form">
-          <h3>TELL ME ABOUT YOUR PROJECT</h3>
-          <div class="form-two">
-            <label>Name <input name="name" type="text" placeholder="Your name"></label>
-            <label>Email address <span class="required">*</span><input name="email" type="email" placeholder="Your email address" required></label>
-          </div>
-          <label>WhatsApp number <span class="optional">(Optional)</span><input name="whatsapp" type="tel" placeholder="Your WhatsApp number"></label>
-          <label>What service are you looking for?
-            <select name="service">
-              <option value="" disabled selected>Select a service</option>
-              <option>Video Editing</option><option>Video Editing + Content Planning</option><option>Content Planning / Scriptwriting</option><option>Social Media Management</option><option>Custom Requirements</option><option>Not Sure Yet</option>
-            </select>
-          </label>
-          <label>How many videos do you need?
-            <select name="quantity">
-              <option value="" disabled selected>Select video quantity</option>
-              <option>Single Video</option><option>3 Videos / Month</option><option>5 Videos / Month</option><option>10 Videos / Month</option><option>Custom Quantity</option><option>Not Sure Yet</option>
-            </select>
-          </label>
-          <label>Project details <textarea name="details" rows="5" placeholder="Tell me a little about your project, content ideas, or what you need help with..."></textarea></label>
-          <button class="button button-light submit-button" type="submit">SUBMIT INQUIRY ↗</button>
-          <p class="form-status" id="form-status" role="status">Your email address is required so Welvin can get back to you. WhatsApp is optional.</p>
-        </form>
-        <div class="direct-contact">
-          <p class="eyebrow">NOT SURE WHERE TO START?</p>
-          <h3>No worries. Let's have a quick chat.</h3>
-          <p>Tell me about your ideas and what you need. I'll help you figure out the right solution for your content.</p>
-          <div class="button-row">
-            <a class="button button-light" href="https://wa.me/6281250000672" target="_blank" rel="noopener">LET'S CHAT ON WHATSAPP ↗</a>
-            <a class="text-link light-link" href="mailto:welvinpahlevi@gmail.com">EMAIL WELVIN ↗</a>
-          </div>
-        </div>
-        <footer class="footer">
-          <a class="brand" href="#top">MADE BY WELVIN<span>.</span></a>
-          <div><a href="https://www.instagram.com/madebywelvin/" target="_blank" rel="noopener">@MADEBYWELVIN ↗</a><a href="mailto:welvinpahlevi@gmail.com">EMAIL ↗</a></div>
-          <small>© 2026 MADE BY WELVIN. ALL RIGHTS RESERVED.</small>
-        </footer>
+<section class="band" id="contact"><div class="wrap">
+  <div class="contact glass">
+    <div>
+      <h2>Let's make great things happen <span>together.</span></h2>
+      <p class="lead">Have a project in mind? Tell me a little about what you need, and let's find the right solution for your content.</p>
+      <div class="chat">
+        <h3>Not sure where to start?</h3>
+        <p>No worries, let's have a quick chat. Tell me about your ideas and I'll help you figure out the right solution for your content.</p>
+        <div class="cta" style="margin:0"><a class="btn" href="https://wa.me/6281250000672" target="_blank" rel="noopener">Chat on WhatsApp ↗</a><a class="btn g" href="mailto:welvinpahlevi@gmail.com">Email Welvin ↗</a></div>
       </div>
-    </section>
-  </main>
+    </div>
+    <form id="fm" novalidate>
+      <h3>Tell me about your project</h3>
+      <div class="row">
+        <label>Name<input id="f-name" name="name" autocomplete="name"></label>
+        <label>Email address *<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label>WhatsApp number (optional)<input id="f-wa" name="whatsapp" type="tel" autocomplete="tel"></label>
+      <div class="row">
+        <label>Service<select id="f-svc" name="service"><option value="">Select a service</option><option>Video Editing</option><option>Video Editing + Content Planning</option><option>Content Planning / Scriptwriting</option><option>Social Media Management</option><option>Custom Requirements</option><option>Not Sure Yet</option></select></label>
+        <label>How many videos?<select id="f-qty" name="quantity"><option value="">Select video quantity</option><option>Single Video</option><option>3 Videos / Month</option><option>5 Videos / Month</option><option>10 Videos / Month</option><option>Custom Quantity</option><option>Not Sure Yet</option></select></label>
+      </div>
+      <label>Project details<textarea id="f-det" name="details"></textarea></label>
+      <p class="err" id="ferr" role="alert"></p>
+      <button class="btn" type="submit">Submit inquiry ↗</button>
+      <p class="fhint">Your email address is required so Welvin can get back to you. WhatsApp is optional.</p>
+      <div class="done" id="done"><p>Your inquiry is ready. Choose how to send it:</p><div class="cta"><a class="btn" id="d-wa" target="_blank" rel="noopener">Send on WhatsApp ↗</a><a class="btn g" id="d-em">Send by email ↗</a></div></div>
+    </form>
+  </div>
+</div></section>
+
+<dialog id="lb" aria-label="Reel player"><div class="lbin"><div class="lbbar"><h3 id="lt"></h3><button class="glass" id="lx" aria-label="Close">×</button></div><video id="lv" controls playsinline></video></div></dialog>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top">made by welvin<span style="color:var(--gold)">.</span></a>
+  <nav><a href="https://www.instagram.com/madebywelvin/" target="_blank" rel="noopener">@madebywelvin ↗</a><a href="mailto:welvinpahlevi@gmail.com">Email ↗</a><a href="https://wa.me/6281250000672" target="_blank" rel="noopener">WhatsApp ↗</a></nav>
+  <span>© 2026 Made by Welvin. All rights reserved.</span>
+</div></footer>
+
+<script>
+{
+const WA="https://wa.me/6281250000672",EM="welvinpahlevi@gmail.com";
+const R=[
+ {k:"salary",t:"Your salary is not income",s:"Gold wall screen tracked behind him, figure cards, WhatsApp CTA",c:"Talking head",d:"0:55"},
+ {k:"tbm",t:"Time beats money",s:"Editorial charts, compounding orbit and the money machine",c:"Faceless explainer",d:"1:56"},
+ {k:"income",t:"If your income stops",s:"Protection gap in 3D pillars, silhouette and empty chair",c:"Talking head",d:"1:02"},
+ {k:"spotify",t:"Spotify motion piece",s:"Lock screen to player to a tunnel of album covers",c:"Motion graphics",d:"1:02"},
+ {k:"bnpl",t:"Buy now, pay later",s:"Wall screen, cash-flow world and loan reveal",c:"Talking head",d:"1:18"},
+ {k:"award",t:"More than an award",s:"Awards night recap with kinetic type over event footage",c:"Event recap",d:"0:52"}
+];
+const S=[
+ ["Talking-head videos","Clear, engaging edits that keep the message easy to follow.",'<rect x="4" y="8" width="32" height="24" rx="4"/><circle cx="20" cy="18" r="4.5"/><path d="M13 32c1.4-4.5 4-6.5 7-6.5s5.6 2 7 6.5"/>'],
+ ["Motion graphics","Add movement and visual details to support the story.",'<rect x="5" y="5" width="30" height="30" rx="8"/><path d="M12 24l6-6 4 4 7-8"/>'],
+ ["Podcast clips","Turn longer conversations into focused, shareable moments.",'<rect x="15" y="4" width="10" height="18" rx="5"/><path d="M9 18a11 11 0 0 0 22 0M20 29v7M14 36h12"/>'],
+ ["Video repurposing","Adapt existing footage into content for social platforms.",'<path d="M8 15a12 12 0 0 1 21-5l3 3M32 25a12 12 0 0 1-21 5l-3-3"/><path d="M32 6v7h-7M8 34v-7h7"/>'],
+ ["Promotional videos","Short-form edits for offers, launches and announcements.",'<path d="M6 17v8h6l14 7V10l-14 7z"/><path d="M31 15a7 7 0 0 1 0 12"/>'],
+ ["Collaborative editing","Your footage and brief, with creative suggestions from me.",'<circle cx="14" cy="14" r="5"/><circle cx="27" cy="16" r="4"/><path d="M5 33c1.5-6 5-9 9-9s7.5 3 9 9M23 26c1.2-1.4 2.6-2 4-2 3 0 6 2.4 7 8"/>']
+];
+const K=["Video editing and sequencing","Storytelling and pacing","Motion graphics","Color grading and correction","Sound design and audio editing","Transitions and visual effects","Typography and text animation"];
+const P=[
+ {g:"One-time project",n:"Single video",q:"1 video · up to 60 seconds",a:"$75",b:"Get started"},
+ {g:"Monthly package",n:"Starter",q:"3 videos / month",a:"$195",per:"$65 / video",sv:"Save $30",b:"Choose Starter"},
+ {g:"Monthly package",n:"Growth",q:"5 videos / month",a:"$300",per:"$60 / video",sv:"Save $75",b:"Choose Growth"},
+ {g:"Monthly package",n:"Pro",q:"10 videos / month",a:"$550",per:"$55 / video",sv:"Save $200",b:"Choose Pro",best:1}
+];
+const msg=t=>WA+"?text="+encodeURIComponent(t);
+document.getElementById("svc").innerHTML=S.map(s=>`<div class="glass"><svg viewBox="0 0 40 40" fill="none" stroke="#d8b46a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+document.getElementById("skills").innerHTML=K.map(k=>`<li>${k}<i>✓</i></li>`).join("");
+document.getElementById("price").innerHTML=P.map(p=>`<div class="plan glass${p.best?" best":""}">${p.best?'<span class="badge">Most value</span>':""}<p class="grp" style="margin:0">${p.g}</p><h3>${p.n}</h3><span class="tag">${p.q}</span><span class="amt">${p.a}</span>${p.per?`<span class="per">${p.per}</span><span class="save">${p.sv}</span>`:'<span class="per">Full upfront payment</span>'}<span class="sp"></span><a class="btn${p.best?"":" g"}" href="${msg(`Hi Welvin, I'm interested in the ${p.n} package (${p.q}).`)}" target="_blank" rel="noopener">${p.b} ↗</a></div>`).join("");
+
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+function rr(x,a,b,w,h,r){r=Math.min(r,w/2,h/2);x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function fit(cv){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;
+ if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const x=cv.getContext("2d");x.setTransform(d,0,0,d,0,0);return{x,w,h}}
+const gn=document.createElement("canvas");gn.width=gn.height=160;{const g=gn.getContext("2d"),im=g.createImageData(160,160);for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=22}g.putImageData(im,0,0)}
+const bok=Array.from({length:34},()=>({x:rnd(),y:rnd(),r:.02+rnd()*.09,s:.2+rnd()*.8,a:.05+rnd()*.18}));
+const pan=Array.from({length:7},(_,i)=>({x:.12+i*.13+rnd()*.05,y:.25+rnd()*.4,z:.4+rnd()*.9,rot:(rnd()-.5)*.5,ph:rnd()*6}));
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function hero(c,t){const{x,w,h}=c;
+ x.fillStyle="#050505";x.fillRect(0,0,w,h);
+ const sw=(Math.sin(t*.15)*.5+.5);
+ const g=x.createRadialGradient(w*(.25+sw*.5),h*.35,0,w*(.25+sw*.5),h*.35,Math.max(w,h)*.6);
+ g.addColorStop(0,"rgba(216,180,106,.28)");g.addColorStop(.5,"rgba(120,90,40,.08)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,w,h);
+ for(const b of bok){const bx=((b.x+t*.006*b.s)%1.1-.05)*w+mx*30*b.s,by=(b.y+Math.sin(t*.3+b.x*9)*.02)*h+my*20*b.s,r=b.r*Math.min(w,h);
+  const q=x.createRadialGradient(bx,by,0,bx,by,r);q.addColorStop(0,`rgba(232,200,130,${b.a})`);q.addColorStop(.7,`rgba(216,180,106,${b.a*.5})`);q.addColorStop(1,"rgba(216,180,106,0)");
+  x.fillStyle=q;x.beginPath();x.arc(bx,by,r,0,7);x.fill()}
+ const ps=[...pan].sort((a,b)=>a.z-b.z);
+ for(const p of ps){const s=Math.min(w,h)*.16*p.z,px=p.x*w+mx*60*p.z,py=(p.y+Math.sin(t*.4+p.ph)*.025)*h+my*40*p.z;
+  x.save();x.translate(px,py);x.rotate(p.rot+Math.sin(t*.2+p.ph)*.05);x.globalAlpha=.35+.5*Math.min(p.z,1);
+  const lg=x.createLinearGradient(-s/2,-s*.8,s/2,s*.8);lg.addColorStop(0,"rgba(255,255,255,.16)");lg.addColorStop(.5,"rgba(255,255,255,.03)");lg.addColorStop(1,"rgba(216,180,106,.10)");
+  rr(x,-s/2,-s*.8,s,s*1.6,s*.12);x.fillStyle=lg;x.fill();
+  const rg=x.createLinearGradient(-s/2,-s*.8,s/2,s*.8);rg.addColorStop(0,"rgba(255,255,255,.55)");rg.addColorStop(.4,"rgba(255,255,255,.06)");rg.addColorStop(1,"rgba(216,180,106,.45)");
+  x.strokeStyle=rg;x.lineWidth=1.2;x.stroke();x.restore()}
+ x.globalAlpha=1;x.save();x.translate(-(t*37%160),-(t*53%160));x.fillStyle=x.createPattern(gn,"repeat");x.fillRect(0,0,w+160,h+160);x.restore()}
+
+const hc=document.getElementById("hc"),tc=document.getElementById("tc"),sr=document.getElementById("sr"),snd=document.getElementById("snd"),sw=document.getElementById("sw");
+if(still){sr.removeAttribute("autoplay");sr.pause()}
+snd.addEventListener("click",()=>{sr.muted=!sr.muted;if(!sr.muted){sr.play().catch(()=>{})}
+ snd.setAttribute("aria-label",sr.muted?"Turn sound on":"Turn sound off");sw.setAttribute("d",sr.muted?"M17 9l4 6M21 9l-4 6":"M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12")});
+
+const rail=document.getElementById("rail");
+rail.innerHTML=R.map((r,i)=>`<button class="reel" data-i="${i}" aria-label="Play ${r.t}"><div class="scr"><video src="${r.k}.mp4" poster="${r.k}.jpg" muted loop playsinline preload="none"></video><span class="fmt glass">${r.d}</span><span class="pl"></span><div class="cap glass"><h3>${r.t}</h3><p>${r.s}</p></div></div><div class="meta"><span>${r.c}</span><span>Watch with sound</span></div></button>`).join("");
+const reels=[...rail.querySelectorAll(".reel")];
+const fine=matchMedia("(hover: hover)").matches;
+const lb=document.getElementById("lb"),lv=document.getElementById("lv"),lt=document.getElementById("lt");
+function openLb(i){reels.forEach(r=>r.querySelector("video").pause());sr.pause();lv.src=R[i].k+".mp4";lv.poster=R[i].k+".jpg";lt.textContent=R[i].t;lb.showModal();lv.muted=false;lv.play().catch(()=>{})}
+function closeLb(){lv.pause();lv.removeAttribute("src");lv.load();if(!still)sr.play().catch(()=>{});if(lb.open)lb.close()}
+reels.forEach((el,i)=>{const v=el.querySelector("video");
+ if(fine&&!still){el.addEventListener("mouseenter",()=>{v.play().catch(()=>{})});el.addEventListener("mouseleave",()=>{v.pause()})}
+ el.addEventListener("click",()=>openLb(i))});
+document.getElementById("lx").addEventListener("click",closeLb);
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
+lb.addEventListener("cancel",e=>{e.preventDefault();closeLb()});
+const step=dir=>{const w=reels[0].getBoundingClientRect().width+18;rail.scrollBy({left:dir*w,behavior:still?"auto":"smooth"})};
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+
+const fm=document.getElementById("fm"),ferr=document.getElementById("ferr"),done=document.getElementById("done");
+fm.addEventListener("submit",e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim(),em=v("f-email");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ferr.textContent="Please enter a valid email address.";document.getElementById("f-email").focus();done.style.display="none";return}
+ ferr.textContent="";
+ const lines=["Hi Welvin, I'd like to work with you.","",`Name: ${v("f-name")||"-"}`,`Email: ${em}`,`WhatsApp: ${v("f-wa")||"-"}`,`Service: ${v("f-svc")||"-"}`,`Videos: ${v("f-qty")||"-"}`,"",`Project details: ${v("f-det")||"-"}`].join("\n");
+ document.getElementById("d-wa").href=msg(lines);
+ document.getElementById("d-em").href=`mailto:${EM}?subject=${encodeURIComponent("Project inquiry"+(v("f-name")?" from "+v("f-name"):""))}&body=${encodeURIComponent(lines)}`;
+ done.style.display="block";done.scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"})});
+
+let dirty=true;
+const ro=new ResizeObserver(()=>{dirty=true;if(still)draw(0)});ro.observe(document.body);
+function draw(ms){const t=ms/1000;
+ const c=fit(hc);if(c)hero(c,still?3:t);
+ const vt=sr.currentTime||0,s=Math.floor(vt%60),f=Math.floor((vt%1)*30);tc.textContent=`Showreel 2026 · 00:${String(s).padStart(2,"0")}:${String(f).padStart(2,"0")}`;
+ dirty=false;if(!still)requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+}
+</script>
 </body>
 </html>
