@@ -360,7 +360,7 @@ const R=[
  {k:"tbm",t:"Time beats money",s:"Editorial charts, compounding orbit and the money machine",c:"Faceless explainer",d:"1:56"},
  {k:"income",t:"If your income stops",s:"Protection gap in 3D pillars, silhouette and empty chair",c:"Talking head",d:"1:02"},
  {k:"spotify",t:"Spotify motion piece",s:"Lock screen to player to a tunnel of album covers",c:"Motion graphics",d:"1:02"},
- {k:"bnpl",t:"Buy now, pay later",s:"Wall screen, cash-flow world and loan reveal",c:"Talking head",d:"1:18"},
+ {k:"bnpl-v2",t:"Buy now, pay later",s:"Wall screen, cash-flow world and loan reveal",c:"Talking head",d:"1:18"},
  {k:"award",t:"More than an award",s:"Awards night recap with kinetic type over event footage",c:"Event recap",d:"0:52"}
 ];
 const S=[
@@ -407,7 +407,7 @@ const bok=Array.from({length:lowP?14:28},()=>({x:rnd(),y:rnd(),r:.02+rnd()*.09,s
 const pan=Array.from({length:7},(_,i)=>({x:.12+i*.13+rnd()*.05,y:.25+rnd()*.4,z:.4+rnd()*.9,rot:(rnd()-.5)*.5,ph:rnd()*6,k:i}));
 /* reel posters inside the glass panels: pre-shrunk so they read as soft, out-of-focus clips */
 const thumbs=[];
-["salary","spotify","tbm","award","income","bnpl"].forEach((n,i)=>{const im=new Image();im.onload=()=>{
+["salary","spotify","tbm","award","income","bnpl-v2"].forEach((n,i)=>{const im=new Image();im.onload=()=>{
  thumbs[i]=[30,72].map(wd=>{const c=document.createElement("canvas");c.width=wd;c.height=Math.round(wd*16/9);const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(im,0,0,c.width,c.height);return c});
  if(typeof paintHero==="function"&&(still||!active()))paintHero(0)};im.src=n+".jpg"});
 let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
